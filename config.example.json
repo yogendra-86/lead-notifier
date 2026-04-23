@@ -1,0 +1,38 @@
+{
+  "google": {
+    "service_account_json": "./service_account.json"
+  },
+
+  "sheet": {
+    "spreadsheet_id": "1AbCdEfGhIjKlMnOpQrStUvWxYz1234567890",
+    "spreadsheet_url": "",
+    "spreadsheet_name": "",
+    "worksheet_name": "Form Responses 1"
+  },
+
+  "state_file": "./state.json",
+  "log_file": "./lead_notifier.log",
+  "poll_interval_seconds": 120,
+
+  "notifiers": {
+    "telegram": {
+      "enabled": true,
+      "bot_token": "123456789:ABCdefGhIJKlmNoPQRsTuVwxyZ",
+      "chat_id": "987654321"
+    },
+    "whatsapp": {
+      "enabled": false,
+      "account_sid": "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "auth_token":  "your_twilio_auth_token",
+      "from_number": "whatsapp:+14155238886",
+      "to_number":   "whatsapp:+919999999999"
+    }
+  },
+
+  "retry": {
+    "attempts": 3,
+    "backoff": 2.0
+  },
+
+  "message_template": "🔔 *New Lead Received*\n\n{fields}\n\n_Reply fast — leads go cold in 5 minutes._"
+}

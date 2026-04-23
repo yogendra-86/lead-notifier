@@ -1,0 +1,154 @@
+# ============================================================
+# Lead Notifier — .gitignore
+# ============================================================
+# Anything listed here will NOT be committed to git.
+# Review before every `git add .` to make sure no secrets leak.
+
+
+# ------------------------------------------------------------
+# SECRETS — NEVER commit these
+# ------------------------------------------------------------
+# Actual config with real credentials (bot tokens, Twilio keys, etc.)
+config.json
+
+# Google service account credentials
+service_account.json
+*-service-account.json
+*.service-account.json
+
+# Any other credential / key files
+*.key
+*.pem
+credentials.json
+secrets.json
+
+# Environment files (if you ever switch to .env based config)
+.env
+.env.local
+.env.*.local
+
+
+# ------------------------------------------------------------
+# RUNTIME FILES — auto-created by the script
+# ------------------------------------------------------------
+# Tracks the last-processed row; auto-created on first run
+state.json
+state_*.json
+
+# Log files
+*.log
+logs/
+lead_notifier.log
+run.log
+
+
+# ------------------------------------------------------------
+# PYTHON
+# ------------------------------------------------------------
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+wheels/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# Type checkers / linters
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+.pylint.d/
+
+
+# ------------------------------------------------------------
+# EDITORS & IDEs
+# ------------------------------------------------------------
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm / IntelliJ
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+
+# ------------------------------------------------------------
+# OS-GENERATED FILES
+# ------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+.Trash-*
+
+
+# ------------------------------------------------------------
+# PROJECT-SPECIFIC
+# ------------------------------------------------------------
+# Per-client deployment folders (if you keep multiple clients in one repo)
+clients/*/config.json
+clients/*/service_account.json
+clients/*/state.json
+clients/*/*.log
+
+# Local test data
+test_data/
+scratch/
+tmp/
+temp/
+
+# Any file with "private" or "secret" in the name — safety net
+*.private
+*.private.*
+*secret*.json
+*secret*.yaml
